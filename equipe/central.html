@@ -1,0 +1,541 @@
+<title>Equipe Caio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: central de comando de uma pessoa só. Faixa de resumo no topo, abas, e o que espera o dono sempre primeiro. */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f6f8fa;
+  --fg: #16202b;
+  --muted: #5d6b7a;
+  --line: #d9e0e7;
+  --accent: #2f4fd8;
+  --accent-soft: #e5e9fb;
+  --ok: #17855a;
+  --ok-soft: #e0f3ea;
+  --warn: #a96400;
+  --warn-soft: #fbefd9;
+  --bad: #c03a3a;
+  --bad-soft: #fbe3e3;
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #161d25; --surface-2: #1b232d; --fg: #e6ebf0; --muted: #94a3b3; --line: #2a3542;
+    --accent: #8fa3ff; --accent-soft: #232c4d; --ok: #5cd39d; --ok-soft: #173327; --warn: #f0b45a; --warn-soft: #3a2c14;
+    --bad: #ff8a8a; --bad-soft: #3d1d1d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #161d25; --surface-2: #1b232d; --fg: #e6ebf0; --muted: #94a3b3; --line: #2a3542;
+  --accent: #8fa3ff; --accent-soft: #232c4d; --ok: #5cd39d; --ok-soft: #173327; --warn: #f0b45a; --warn-soft: #3a2c14;
+  --bad: #ff8a8a; --bad-soft: #3d1d1d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 1rem; font-family: var(--body); font-weight: 600; letter-spacing: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+.mono { font-family: var(--mono); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.top p { margin: 4px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 20px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat b { display: block; font-family: var(--display); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.stat.hot b { color: var(--warn); }
+nav.tabs { display: flex; gap: 6px; margin: 22px 0 18px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+nav.tabs a { padding: 9px 14px; color: var(--muted); text-decoration: none; font-weight: 600; border-bottom: 2px solid transparent; white-space: nowrap; }
+nav.tabs a[aria-current="page"] { color: var(--fg); border-color: var(--accent); }
+nav.tabs a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.section { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; min-width: 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card.wait { border-left: 4px solid var(--warn); }
+.card.alert { border-left: 4px solid var(--bad); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 0.82rem; color: var(--muted); }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.pill.acc { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.resumo { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+details > summary { cursor: pointer; color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+details pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--body); font-size: 0.88rem; background: var(--surface-2); border-radius: 8px; padding: 10px 12px; margin: 8px 0 0; max-height: 420px; overflow: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; font-size: 0.86rem; font-weight: 600; border-radius: 8px; padding: 7px 13px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+button:hover { background: var(--surface-2); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+button.primary:hover { filter: brightness(1.08); background: var(--accent); }
+button.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+button:disabled { opacity: 0.55; cursor: default; }
+textarea, select, input[type="text"] { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+textarea { min-height: 80px; resize: vertical; }
+label.check { display: flex; gap: 8px; align-items: center; font-size: 0.85rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 0.8rem; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.empty { border: 1px dashed var(--line); border-radius: 12px; padding: 18px; color: var(--muted); font-size: 0.9rem; background: transparent; }
+.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.area-title { display: flex; align-items: center; gap: 10px; margin: 8px 0 2px; }
+.area-title .bar { flex: 1; height: 1px; background: var(--line); }
+.timeline { display: flex; flex-direction: column; }
+.tl-item { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.tl-item:last-child { border-bottom: 0; }
+.banner { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 0.88rem; color: var(--muted); }
+.banner.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; max-width: calc(100% - 32px); z-index: 20; }
+.confirm { background: var(--warn-soft); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; }
+.org { overflow-x: auto; }
+.org-tree { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 640px; padding: 8px 0; }
+.org-node { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 600; font-size: 0.88rem; }
+.org-node.owner { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.org-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.org-col { display: flex; flex-direction: column; gap: 6px; align-items: center; background: var(--surface-2); border-radius: 10px; padding: 10px; min-width: 150px; }
+.org-col .small { font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .2s; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Equipe Caio</h1>
+      <p class="muted" id="hoje-txt">Sua equipe de IA, num lugar só.</p>
+    </div>
+    <div class="actions">
+      <button id="btn-atualizar" type="button">Atualizar equipe</button>
+    </div>
+  </header>
+
+  <div class="stats" aria-live="polite">
+    <div class="stat hot"><span class="small muted">Esperando você</span><b id="st-espera">0</b></div>
+    <div class="stat"><span class="small muted">Entregas hoje</span><b id="st-hoje">0</b></div>
+    <div class="stat"><span class="small muted">Funcionários ligados</span><b id="st-ligados">–</b></div>
+    <div class="stat"><span class="small muted">Pedidos em aberto</span><b id="st-pedidos">0</b></div>
+  </div>
+
+  <nav class="tabs" aria-label="Seções">
+    <a href="#hoje" data-tab="hoje">Hoje</a>
+    <a href="#equipe" data-tab="equipe">Equipe</a>
+    <a href="#pedidos" data-tab="pedidos">Pedidos</a>
+    <a href="#organograma" data-tab="organograma">Organograma</a>
+  </nav>
+
+  <div id="aviso"></div>
+
+  <section id="tab-hoje" hidden>
+    <div class="grid2">
+      <div>
+        <div class="section">
+          <div class="section-head"><h2>Esperando você</h2><span class="small muted">Nada sai sem o seu sim</span></div>
+          <div id="lista-espera"></div>
+        </div>
+        <div class="section">
+          <div class="section-head">
+            <h2>Entregas da equipe</h2>
+            <div class="chips" id="filtro-frente" role="group" aria-label="Filtrar por frente"></div>
+          </div>
+          <div id="lista-entregas"></div>
+        </div>
+      </div>
+      <aside>
+        <div class="section">
+          <div class="section-head"><h2>Rotinas de hoje</h2><span class="small muted" id="rot-fonte"></span></div>
+          <div class="card"><div class="timeline" id="lista-rotinas"></div></div>
+        </div>
+        <div class="section">
+          <h2>Peça algo à equipe</h2>
+          <div class="card" id="pedido-rapido"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-equipe" hidden>
+    <p class="muted" style="margin-top:0">Cada funcionário é uma tarefa agendada sua. Daqui você roda agora, liga, desliga ou faz um pedido para ele.</p>
+    <div id="lista-equipe"></div>
+  </section>
+
+  <section id="tab-pedidos" hidden>
+    <div class="grid2">
+      <div class="section">
+        <h2>Pedidos</h2>
+        <div id="lista-pedidos"></div>
+      </div>
+      <aside class="section">
+        <h2>Novo pedido</h2>
+        <div class="card" id="pedido-full"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-organograma" hidden>
+    <div class="card org"><div class="org-tree" id="org"></div></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const SERVER = "Claude Code Remote";
+  const FRENTES = ["Todas", "OAB", "Inconformare", "Caderno Aberto", "Advocacia", "MGD e chácara", "Pessoal"];
+  const AREAS = ["Direção", "Secretaria", "Jurídico", "Social Media", "Tráfego e Vendas", "Financeiro", "Mentoria", "Operações"];
+  const state = { funcionarios: [], entregas: [], pedidos: [], triggers: null, triggerErr: null, frente: "Todas", mcpOk: false, tools: new Set(), confirming: null };
+  let db = null, mcp = null;
+
+  // ---------- helpers ----------
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (k === "text") el.textContent = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) { if (kid == null || kid === false) continue; el.append(kid.nodeType ? kid : document.createTextNode(String(kid))); }
+    return el;
+  }
+  const $ = (id) => document.getElementById(id);
+  const str = (v) => (typeof v === "string" ? v : v == null ? "" : String(v));
+  const safeLink = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
+  function toast(msg) { const t = h("div", { class: "toast", role: "status", text: msg }); document.body.append(t); setTimeout(() => t.remove(), 3200); }
+  const tz = "America/Sao_Paulo";
+  function dayKey(d) { return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
+  function hora(d) { return new Intl.DateTimeFormat("pt-BR", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(d); }
+  function quando(iso) {
+    const d = new Date(iso); if (isNaN(d)) return "";
+    const hoje = dayKey(new Date()), k = dayKey(d);
+    const ontem = dayKey(new Date(Date.now() - 864e5));
+    if (k === hoje) return "hoje, " + hora(d);
+    if (k === ontem) return "ontem, " + hora(d);
+    return new Intl.DateTimeFormat("pt-BR", { timeZone: tz, day: "2-digit", month: "2-digit" }).format(d) + ", " + hora(d);
+  }
+  const fById = (id) => state.funcionarios.find((f) => f.id === id);
+  const trig = (tid) => (state.triggers || []).find((t) => t.id === tid);
+
+  // ---------- tabs ----------
+  const TABS = ["hoje", "equipe", "pedidos", "organograma"];
+  function showTab() {
+    const cur = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "hoje";
+    for (const t of TABS) $("tab-" + t).hidden = t !== cur;
+    document.querySelectorAll("nav.tabs a").forEach((a) => { if (a.dataset.tab === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  }
+  window.addEventListener("hashchange", showTab);
+
+  // ---------- render ----------
+  function renderStats() {
+    const espera = state.entregas.filter((e) => e.status === "aguardando").length;
+    const hoje = dayKey(new Date());
+    $("st-espera").textContent = espera;
+    $("st-hoje").textContent = state.entregas.filter((e) => e.criado_em && dayKey(new Date(e.criado_em)) === hoje).length;
+    $("st-pedidos").textContent = state.pedidos.filter((p) => p.status !== "feito").length;
+    if (state.triggers) {
+      const ids = new Set(state.funcionarios.map((f) => f.trigger_id).filter(Boolean));
+      $("st-ligados").textContent = state.triggers.filter((t) => t.enabled && ids.has(t.id)).length + " de " + ids.size;
+    }
+    $("hoje-txt").textContent = new Intl.DateTimeFormat("pt-BR", { timeZone: tz, weekday: "long", day: "numeric", month: "long" }).format(new Date()) + ". Sua equipe de IA, num lugar só.";
+  }
+
+  function entregaCard(e) {
+    const f = fById(e.funcionario);
+    const waiting = e.status === "aguardando";
+    const cls = "card" + (waiting ? (e.tipo === "alerta" ? " alert" : " wait") : "");
+    const statusPill = {
+      aguardando: h("span", { class: "pill warn", text: e.tipo === "alerta" ? "Alerta" : "Espera seu sim" }),
+      aprovado: h("span", { class: "pill ok", text: "Aprovado" }),
+      ajuste: h("span", { class: "pill acc", text: "Ajuste pedido" }),
+      feito: h("span", { class: "pill", text: "Entregue" }),
+      arquivado: h("span", { class: "pill", text: "Arquivado" }),
+    }[e.status] || h("span", { class: "pill", text: str(e.status) });
+    const link = safeLink(e.link);
+    const card = h("article", { class: cls },
+      h("div", { class: "meta" }, h("strong", { text: f ? f.nome : str(e.funcionario) || "Equipe" }), e.frente ? h("span", { class: "pill", text: str(e.frente) }) : null, statusPill, h("span", { class: "mono", text: quando(e.criado_em) })),
+      h("h3", { text: str(e.titulo) || "Entrega" }),
+      e.resumo ? h("p", { class: "resumo", text: str(e.resumo) }) : null,
+      e.detalhes ? h("details", {}, h("summary", { text: "Abrir a entrega" }), h("pre", { text: str(e.detalhes) })) : null,
+      link ? h("a", { href: link, target: "_blank", rel: "noopener", class: "small", text: "Abrir o original" }) : null,
+      e.resposta ? h("p", { class: "small muted", text: "Sua resposta: " + str(e.resposta) }) : null,
+    );
+    if (waiting) card.append(acoesEntrega(e, f));
+    else if (e.status === "feito") card.append(h("div", { class: "actions" }, h("button", { class: "ghost", type: "button", onclick: () => mudarEntrega(e, { status: "arquivado" }, "Arquivado") }, "Arquivar")));
+    return card;
+  }
+
+  function acoesEntrega(e, f) {
+    const box = h("div", { class: "actions" });
+    const t = f && f.trigger_id ? trig(f.trigger_id) : null;
+    const podeAvisar = !!(f && f.trigger_id && state.tools.has("fire_trigger"));
+    const area = h("textarea", { id: "aj-" + e.id, placeholder: "O que precisa mudar?", "aria-label": "Ajuste pedido" });
+    const avisar = h("input", { type: "checkbox", id: "av-" + e.id, checked: podeAvisar });
+    const avisarLbl = podeAvisar ? h("label", { class: "check", for: "av-" + e.id }, avisar, "Avisar " + (f ? f.nome : "o funcionário") + " agora (ele roda de novo com a sua resposta)") : null;
+    const ajusteBox = h("div", { hidden: true, style: "display:flex;flex-direction:column;gap:8px;width:100%" }, area,
+      h("div", { class: "actions" }, h("button", { class: "primary", type: "button", onclick: async () => {
+        const txt = area.value.trim(); if (!txt) { area.focus(); return; }
+        await mudarEntrega(e, { status: "ajuste", resposta: txt, respondido_em: new Date().toISOString() }, "Ajuste enviado");
+        if (avisar.checked && podeAvisar) dispararComTexto(f, `O Caio pediu AJUSTE na entrega "${str(e.titulo)}" (id ${e.id}) na Central da Equipe. Pedido dele: ${txt}\nLeia a entrega na Central (coleção entregas, doc ${e.id}), refaça o que ele pediu e registre a nova versão como entrega nova, com tipo "aprovacao".`);
+      } }, "Enviar ajuste")));
+    box.append(
+      h("button", { class: "primary", type: "button", onclick: async () => {
+        await mudarEntrega(e, { status: "aprovado", respondido_em: new Date().toISOString() }, "Aprovado");
+        if (e.tipo === "aprovacao" && podeAvisar && avisar.checked) dispararComTexto(f, `O Caio APROVOU a entrega "${str(e.titulo)}" (id ${e.id}) na Central da Equipe. Siga com o próximo passo que você propôs nessa entrega (leia o doc ${e.id} da coleção entregas). Não faça nada além do que estava descrito nela.`);
+      } }, e.tipo === "alerta" ? "Ciente" : "Aprovar"),
+      h("button", { type: "button", onclick: () => { ajusteBox.hidden = !ajusteBox.hidden; if (!ajusteBox.hidden) area.focus(); } }, "Pedir ajuste"),
+      h("button", { class: "ghost", type: "button", onclick: () => mudarEntrega(e, { status: "arquivado" }, "Arquivado") }, "Agora não"),
+    );
+    const wrap = h("div", { style: "display:flex;flex-direction:column;gap:8px" }, box, avisarLbl, ajusteBox);
+    return wrap;
+  }
+
+  function renderHoje() {
+    const espera = state.entregas.filter((e) => e.status === "aguardando");
+    const le = $("lista-espera"); le.replaceChildren();
+    if (!espera.length) le.append(h("div", { class: "empty", text: "Nada esperando você agora. Quando um funcionário precisar do seu sim, o card aparece aqui." }));
+    else espera.forEach((e) => le.append(entregaCard(e)));
+
+    const fc = $("filtro-frente"); fc.replaceChildren();
+    FRENTES.forEach((fr) => fc.append(h("button", { class: "chip", type: "button", "aria-pressed": state.frente === fr ? "true" : "false", onclick: () => { state.frente = fr; renderHoje(); } }, fr)));
+    const lista = state.entregas.filter((e) => e.status !== "aguardando" && e.status !== "arquivado" && (state.frente === "Todas" || e.frente === state.frente)).slice(0, 40);
+    const ll = $("lista-entregas"); ll.replaceChildren();
+    if (!lista.length) ll.append(h("div", { class: "empty", text: state.entregas.length ? "Nenhuma entrega nesta frente ainda." : "As entregas da equipe aparecem aqui. O Gerente da Equipe recolhe o que cada funcionário fez e traz para cá ao longo do dia." }));
+    else lista.forEach((e) => ll.append(entregaCard(e)));
+    renderRotinas();
+  }
+
+  function renderRotinas() {
+    const box = $("lista-rotinas"); box.replaceChildren();
+    if (!state.triggers) {
+      $("rot-fonte").textContent = "";
+      box.append(h("p", { class: "small muted", text: state.triggerErr || "Carregando as rotinas das suas tarefas agendadas…" }));
+      return;
+    }
+    $("rot-fonte").textContent = "ao vivo";
+    const hoje = dayKey(new Date());
+    const itens = [];
+    for (const t of state.triggers) {
+      const f = state.funcionarios.find((x) => x.trigger_id === t.id);
+      const nome = f ? f.nome : t.name;
+      const lr = t.last_run;
+      if (lr && lr.fired_at && dayKey(new Date(lr.fired_at)) === hoje) itens.push({ at: new Date(lr.fired_at), nome, txt: f ? f.cargo : "", st: lr.status });
+      if (t.enabled && t.next_run_at && dayKey(new Date(t.next_run_at)) === hoje) itens.push({ at: new Date(t.next_run_at), nome, txt: f ? f.cargo : "", st: "PROXIMA" });
+    }
+    itens.sort((a, b) => a.at - b.at);
+    if (!itens.length) { box.append(h("p", { class: "small muted", text: "Nenhuma rotina roda hoje." })); return; }
+    for (const it of itens) {
+      const pill = it.st === "PROXIMA" ? h("span", { class: "pill", text: "vai rodar" }) : /SUCCEEDED/.test(it.st) ? h("span", { class: "pill ok", text: "feito" }) : /FAILED/.test(it.st) ? h("span", { class: "pill bad", text: "falhou" }) : h("span", { class: "pill acc", text: "rodando" });
+      box.append(h("div", { class: "tl-item" }, h("span", { class: "mono", text: hora(it.at) }), h("div", {}, h("div", { style: "display:flex;gap:8px;align-items:center;flex-wrap:wrap" }, h("strong", { class: "small", text: it.nome }), pill), it.txt ? h("div", { class: "small muted", text: it.txt }) : null)));
+    }
+  }
+
+  function statusTrigger(t) {
+    if (!state.triggers) return h("span", { class: "pill", text: state.triggerErr ? "sem status" : "carregando" });
+    if (!t) return h("span", { class: "pill bad", text: "tarefa não encontrada" });
+    if (!t.enabled) return h("span", { class: "pill" }, h("span", { class: "dot" }), "Desligado");
+    if (t.last_run && /FAILED/.test(t.last_run.status)) return h("span", { class: "pill bad" }, h("span", { class: "dot" }), "Falhou na última vez");
+    return h("span", { class: "pill ok" }, h("span", { class: "dot" }), "Ligado");
+  }
+
+  function funcCard(f) {
+    const t = f.trigger_id ? trig(f.trigger_id) : null;
+    const card = h("article", { class: "card" });
+    const lr = t && t.last_run;
+    card.append(
+      h("div", { class: "meta" }, statusTrigger(t), ...(f.frentes || []).map((fr) => h("span", { class: "pill", text: str(fr) }))),
+      h("h3", { text: str(f.nome) }),
+      h("p", { class: "small muted", style: "margin:0", text: str(f.cargo) }),
+      f.faz ? h("p", { class: "small", style: "margin:0", text: str(f.faz) }) : null,
+      h("p", { class: "small muted", style: "margin:0" }, "Quando: ", str(f.rotina) || "sob demanda"),
+      t && t.next_run_at && t.enabled ? h("p", { class: "small muted", style: "margin:0" }, "Próxima vez: ", quando(t.next_run_at)) : null,
+      lr && lr.fired_at ? h("p", { class: "small muted", style: "margin:0" }, "Última vez: ", quando(lr.fired_at)) : null,
+      f.ultimo_resumo ? h("details", {}, h("summary", { text: "Última entrega" }), h("pre", { text: str(f.ultimo_resumo) })) : null,
+    );
+    if (f.trigger_id && state.mcpOk) card.append(acoesFunc(f, t));
+    return card;
+  }
+
+  function acoesFunc(f, t) {
+    const box = h("div", { style: "display:flex;flex-direction:column;gap:8px" });
+    const row = h("div", { class: "actions" });
+    const conf = h("div", { class: "confirm", hidden: true });
+    const ask = (msg, fn) => {
+      conf.replaceChildren(h("span", { text: msg }), h("div", { class: "actions" }, h("button", { class: "primary", type: "button", onclick: async () => { conf.hidden = true; await fn(); } }, "Sim, pode"), h("button", { type: "button", onclick: () => (conf.hidden = true) }, "Cancelar")));
+      conf.hidden = false;
+    };
+    if (state.tools.has("fire_trigger")) row.append(h("button", { type: "button", onclick: () => ask(`Rodar ${f.nome} agora? Ele faz o trabalho de sempre, fora do horário.`, () => disparar(f)) }, "Rodar agora"));
+    if (state.tools.has("update_trigger") && t) row.append(h("button", { type: "button", onclick: () => ask(t.enabled ? `Desligar ${f.nome}? Ele para de rodar sozinho até você ligar de novo.` : `Ligar ${f.nome}? Ele volta a rodar no horário dele.`, () => ligar(f, !t.enabled)) }, t.enabled ? "Desligar" : "Ligar"));
+    row.append(h("button", { class: "ghost", type: "button", onclick: () => { location.hash = "#pedidos"; setTimeout(() => { const s = $("pf-para"); if (s) { s.value = f.id; $("pf-texto").focus(); } }, 50); } }, "Fazer pedido"));
+    box.append(row, conf);
+    return box;
+  }
+
+  function renderEquipe() {
+    const box = $("lista-equipe"); box.replaceChildren();
+    if (!state.funcionarios.length) { box.append(h("div", { class: "empty", text: "A lista de funcionários ainda não foi carregada." })); return; }
+    for (const area of AREAS) {
+      const fs = state.funcionarios.filter((f) => f.area === area).sort((a, b) => (a.ordem || 99) - (b.ordem || 99));
+      if (!fs.length) continue;
+      box.append(h("div", { class: "area-title" }, h("h2", { text: area }), h("span", { class: "small muted", text: fs.length + (fs.length > 1 ? " funcionários" : " funcionário") }), h("span", { class: "bar" })));
+      box.append(h("div", { class: "team" }, fs.map(funcCard)));
+      box.append(h("div", { style: "height:14px" }));
+    }
+    if (state.triggers) {
+      const known = new Set(state.funcionarios.map((f) => f.trigger_id));
+      const soltos = state.triggers.filter((t) => !known.has(t.id) && t.enabled);
+      if (soltos.length) {
+        box.append(h("div", { class: "area-title" }, h("h2", { text: "Tarefas sem cargo" }), h("span", { class: "bar" })));
+        box.append(h("p", { class: "small muted", text: "Tarefas agendadas ligadas que ainda não têm um cargo na equipe. Peça ao Gerente para encaixar." }));
+        box.append(h("div", { class: "team" }, soltos.map((t) => h("article", { class: "card" }, h("div", { class: "meta" }, statusTrigger(t)), h("h3", { text: str(t.name) }), t.next_run_at ? h("p", { class: "small muted", style: "margin:0", text: "Próxima vez: " + quando(t.next_run_at) }) : null))));
+      }
+    }
+  }
+
+  function pedidoForm(prefix, compact) {
+    const sel = h("select", { id: prefix + "-para", "aria-label": "Para quem" });
+    const ordered = [...state.funcionarios].sort((a, b) => (a.area === "Direção" ? -1 : 0) - (b.area === "Direção" ? -1 : 0) || str(a.nome).localeCompare(str(b.nome)));
+    ordered.forEach((f) => sel.append(h("option", { value: f.id, text: f.nome + (f.area === "Direção" ? " (distribui para quem for melhor)" : "") })));
+    const txt = h("textarea", { id: prefix + "-texto", placeholder: compact ? "Ex.: quanto vendemos essa semana?" : "Descreva o que você precisa. Quanto mais claro, melhor." });
+    const now = h("input", { type: "checkbox", id: prefix + "-agora", checked: true });
+    const btn = h("button", { class: "primary", type: "button", onclick: async () => {
+      const texto = txt.value.trim(); if (!texto) { txt.focus(); return; }
+      const para = sel.value; const f = fById(para);
+      btn.disabled = true;
+      try {
+        const ref = db.collection("pedidos").doc();
+        await ref.set({ texto, para, status: "novo", criado_em: new Date().toISOString() });
+        txt.value = "";
+        toast("Pedido registrado");
+        if (now.checked && f && f.trigger_id && state.tools.has("fire_trigger")) dispararComTexto(f, `PEDIDO NOVO do Caio pela Central da Equipe (pedido ${ref.id}): ${texto}\nFaça este pedido agora (pode ser em vez da rotina de sempre, se não tiver relação com ela). Ao terminar, marque o pedido ${ref.id} na coleção pedidos com status "feito" e uma resposta curta, e registre o resultado como entrega na Central.`);
+      } catch (err) { toast("Não consegui salvar o pedido. Tente de novo."); }
+      btn.disabled = false;
+    } }, "Enviar pedido");
+    const canFire = state.tools.has("fire_trigger");
+    return [
+      h("label", { class: "small muted", for: prefix + "-para", text: "Para" }), sel,
+      h("label", { class: "small muted", for: prefix + "-texto", text: "Pedido" }), txt,
+      canFire ? h("label", { class: "check", for: prefix + "-agora" }, now, "Começar agora (senão ele pega na próxima rodada)") : h("p", { class: "small muted", style: "margin:0", text: "O pedido fica salvo e o Gerente da Equipe pega na próxima rodada." }),
+      h("div", { class: "actions" }, btn),
+    ];
+  }
+
+  function renderPedidos() {
+    const qp = $("pedido-rapido"); qp.replaceChildren(...pedidoForm("pq", true));
+    const fp = $("pedido-full"); fp.replaceChildren(...pedidoForm("pf", false));
+    const box = $("lista-pedidos"); box.replaceChildren();
+    if (!state.pedidos.length) { box.append(h("div", { class: "empty", text: "Nenhum pedido ainda. Escreva ao lado o que você precisa e escolha quem faz." })); return; }
+    for (const p of state.pedidos.slice(0, 60)) {
+      const f = fById(p.para);
+      const pill = p.status === "feito" ? h("span", { class: "pill ok", text: "Feito" }) : p.status === "em_andamento" ? h("span", { class: "pill acc", text: "Em andamento" }) : h("span", { class: "pill warn", text: "Novo" });
+      box.append(h("article", { class: "card" }, h("div", { class: "meta" }, h("strong", { text: f ? f.nome : str(p.para) }), pill, h("span", { class: "mono", text: quando(p.criado_em) })), h("p", { class: "resumo", text: str(p.texto) }), p.resposta ? h("details", { open: true }, h("summary", { text: "Resposta" }), h("pre", { text: str(p.resposta) })) : null));
+    }
+  }
+
+  function renderOrg() {
+    const org = $("org"); org.replaceChildren();
+    org.append(h("div", { class: "org-node owner" }, "Caio · Dono", h("div", { class: "small", style: "font-weight:400", text: "Decide, aprova, envia e paga" })));
+    const ger = state.funcionarios.filter((f) => f.area === "Direção");
+    if (ger.length) org.append(h("div", { class: "org-row" }, ger.map((f) => h("div", { class: "org-node" }, f.nome, h("div", { class: "small muted", style: "font-weight:400", text: str(f.cargo) })))));
+    const cols = AREAS.filter((a) => a !== "Direção").map((a) => [a, state.funcionarios.filter((f) => f.area === a)]).filter(([, fs]) => fs.length);
+    org.append(h("div", { class: "org-row" }, cols.map(([a, fs]) => h("div", { class: "org-col" }, h("strong", { class: "small", text: a }), fs.map((f) => { const t = trig(f.trigger_id); const off = t && !t.enabled; return h("div", { class: "org-node", style: off ? "opacity:.55" : null, title: off ? "Desligado" : null, text: f.nome }); })))));
+  }
+
+  function renderAll() { renderStats(); renderHoje(); renderEquipe(); renderPedidos(); renderOrg(); }
+
+  // ---------- data writes ----------
+  async function mudarEntrega(e, patch, msg) {
+    try { await db.collection("entregas").doc(e.id).update(patch); toast(msg); }
+    catch (err) { toast("Não consegui salvar. Tente de novo em instantes."); }
+  }
+
+  function erroMcp(err) {
+    const c = err && err.code;
+    if (c === "needs_reauth") return "Reconecte o Claude Code Remote em claude.ai, Configurações, Conectores.";
+    if (c === "server_not_connected" || c === "selection_required") return "Conecte o Claude Code Remote em claude.ai, Configurações, Conectores.";
+    if (c === "not_in_manifest" || c === "approval_required" || c === "consent_required") return "Esta página precisa da sua permissão para ver e controlar as tarefas agendadas.";
+    if (c === "blocked_by_policy") return "A sua organização bloqueou esse controle.";
+    if (c === "server_unavailable") return "O serviço das tarefas não respondeu agora. Tente Atualizar equipe em instantes.";
+    if (c === "tool_error") return "A tarefa recusou o comando: " + str(err.message).slice(0, 160);
+    return "Não deu certo agora. Tente de novo em instantes.";
+  }
+
+  async function dispararComTexto(f, text) {
+    try { await mcp.callTool(SERVER, "fire_trigger", { trigger_id: f.trigger_id, text }, { cache: false }); toast(f.nome + " começou a trabalhar"); setTimeout(carregarTriggers, 4000); }
+    catch (err) { toast(erroMcp(err)); }
+  }
+  async function disparar(f) {
+    try { await mcp.callTool(SERVER, "fire_trigger", { trigger_id: f.trigger_id }, { cache: false }); toast(f.nome + " começou a trabalhar"); setTimeout(carregarTriggers, 4000); }
+    catch (err) { toast(erroMcp(err)); }
+  }
+  async function ligar(f, on) {
+    try { await mcp.callTool(SERVER, "update_trigger", { trigger_id: f.trigger_id, enabled: on }, { cache: false }); toast(f.nome + (on ? " ligado" : " desligado")); await carregarTriggers(); }
+    catch (err) { toast(erroMcp(err)); }
+  }
+
+  // ---------- triggers (ao vivo) ----------
+  function parsePayload(res) {
+    let p = res && res.payload;
+    if (typeof p === "string") {
+      const cut = p.search(/\n?note: this page/i);
+      const s = cut > 0 ? p.slice(0, cut) : p;
+      try { p = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1)); } catch { p = null; }
+    }
+    return p && typeof p === "object" ? p : null;
+  }
+  let carregando = false;
+  async function carregarTriggers() {
+    if (!mcp || !state.tools.has("list_triggers") || carregando) return;
+    carregando = true; $("btn-atualizar").disabled = true;
+    try {
+      const all = []; let cursor; let pages = 0;
+      do {
+        const input = { limit: 100 }; if (cursor) input.cursor = cursor;
+        const res = await mcp.callTool(SERVER, "list_triggers", input, { cache: false });
+        const p = parsePayload(res); if (!p) throw { code: "upstream_error" };
+        for (const t of p.data || []) all.push({ id: t.id, name: str(t.name), enabled: !!t.enabled, next_run_at: t.next_run_at, last_run: t.last_run ? { status: str(t.last_run.status), fired_at: t.last_run.fired_at } : null });
+        cursor = p.has_more ? p.next_cursor : null; pages++;
+      } while (cursor && pages < 6);
+      state.triggers = all; state.triggerErr = null;
+    } catch (err) { state.triggerErr = erroMcp(err); }
+    carregando = false; $("btn-atualizar").disabled = false;
+    renderAll();
+  }
+  $("btn-atualizar").addEventListener("click", carregarTriggers);
+
+  // ---------- boot ----------
+  function aviso(msg, bad) { $("aviso").replaceChildren(msg ? h("div", { class: "banner" + (bad ? " bad" : ""), style: "margin-bottom:16px", text: msg }) : ""); }
+
+  async function boot() {
+    showTab();
+    renderAll();
+    if (!window.claude || !window.claude.use) { aviso("Abra esta página no Claude para ver a sua equipe ao vivo."); return; }
+    db = await window.claude.use("db");
+    if (!db) { aviso("Entre na sua conta do Claude para ver a Central.", true); return; }
+    const timer = setTimeout(() => aviso("A Central está demorando para responder. Os dados aparecem assim que ela voltar."), 10000);
+    const ok = () => { clearTimeout(timer); aviso(""); };
+    db.collection("funcionarios").onSnapshot((s) => { if (!s.metadata.fromCache) ok(); state.funcionarios = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderAll(); }, (e) => { clearTimeout(timer); aviso("Não consegui ler a equipe agora.", true); });
+    db.collection("entregas").orderBy("criado_em", "desc").limit(150).onSnapshot((s) => { if (!s.metadata.fromCache) ok(); state.entregas = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderAll(); }, () => aviso("Não consegui ler as entregas agora.", true));
+    db.collection("pedidos").orderBy("criado_em", "desc").limit(100).onSnapshot((s) => { state.pedidos = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderAll(); }, () => {});
+
+    mcp = await window.claude.use("mcp");
+    if (!mcp) { state.triggerErr = "Status ao vivo indisponível nesta visualização."; renderAll(); return; }
+    try {
+      const lt = await mcp.listTools(SERVER);
+      const s = (lt.servers || []).find((x) => x.server === SERVER);
+      (s ? s.tools : []).forEach((t) => state.tools.add(t.name));
+      state.mcpOk = state.tools.size > 0;
+      if (!state.mcpOk) state.triggerErr = "Conecte o Claude Code Remote em claude.ai, Configurações, Conectores, para ver e controlar a equipe.";
+    } catch (err) { state.triggerErr = erroMcp(err); }
+    renderAll();
+    carregarTriggers();
+  }
+  boot();
+})();
+</script>
